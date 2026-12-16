@@ -1,0 +1,31 @@
+{
+  "cursor/plugins": {
+    "revision": "c49a83a23da9d0c91acaa9be218beeee1708e908",
+    "root": "pstack/skills/",
+    "watch": {
+      "pstack/skills/principle-prove-it-works/SKILL.md": "engineering-rigor",
+      "pstack/skills/principle-sequence-verifiable-units/SKILL.md": "engineering-rigor",
+      "pstack/skills/poteto-mode/playbooks/bug-fix.md": "debug-runtime",
+      "pstack/skills/poteto-mode/playbooks/hillclimb.md": "hillclimb"
+    }
+  },
+  "addyosmani/agent-skills": {
+    "revision": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+    "root": "skills/",
+    "watch": {
+      "skills/incremental-implementation/SKILL.md": "engineering-rigor",
+      "skills/code-simplification/SKILL.md": "engineering-rigor",
+      "skills/debugging-and-error-recovery/SKILL.md": "debug-runtime",
+      "skills/performance-optimization/SKILL.md": "hillclimb"
+    }
+  },
+  "mattpocock/skills": {
+    "revision": "4cf254eb8ad1036500595515332f8b3030c25cce",
+    "root": "skills/",
+    "watch": {
+      "skills/engineering/tdd/SKILL.md": "engineering-rigor, debug-runtime",
+      "skills/engineering/diagnosing-bugs/SKILL.md": "debug-runtime",
+      "skills/engineering/improve-codebase-architecture/SKILL.md": "engineering-rigor"
+    }
+  }
+}

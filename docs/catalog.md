@@ -4,6 +4,29 @@
 
 ## Skills
 
+### Engineering workflows
+
+| Skill | Use |
+| --- | --- |
+| [engineering-rigor](../skills/engineering-rigor/SKILL.md) | Check risky changes in independently verifiable slices. |
+| [debug-runtime](../skills/debug-runtime/SKILL.md) | Reproduce a failure and isolate its cause. |
+| [hillclimb](../skills/hillclimb/SKILL.md) | Improve a metric with controlled trials and correctness checks. |
+| [update-skill-sources](../skills/update-skill-sources/SKILL.md) | Review changes to upstream influences and maintain this collection. |
+
+[The source map](../external-sources.json) pins selected guidance from pstack,
+Addy Osmani and Matt Pocock. [MIT notices](../THIRD-PARTY-NOTICES.md) cover
+those references. Keep existing review, release and model routing workflows.
+The source updater handles editorial changes here. The installed-skill updater
+handles package refreshes in consuming projects.
+
+The selection reflects differences in scope across the collections.
+
+| Upstream | Adopted practices | Existing coverage or deliberate omissions |
+| --- | --- | --- |
+| pstack | Verify at the affected surface, isolate causes and measure individual experiments. | Keep the caller’s routing, delegation, commit and release policy. |
+| Addy Osmani | Deliver small increments, simplify the changed code and profile before tuning. | Keep project quality gates, Lighthouse checks and the web reviewer. |
+| Matt Pocock | Exercise public interfaces one behavior at a time, shorten reproduction loops and simplify module boundaries. | Prefer existing local debugging and TDD skills when installed. Keep ticketing, handoff and interviewing separate. |
+
 ### Workspace setup
 
 [`workspace-clone`](../skills/workspace-clone/SKILL.md) clones missing repositories

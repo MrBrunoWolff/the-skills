@@ -21,6 +21,8 @@ Use Node.js/npm for `npx`, or the equivalent `bunx skills@latest add ...` comman
 
 ## Features
 
+- Runtime debugging, incremental engineering and measured optimization.
+- Reviewed upstream changes via `node skills/update-skill-sources/scripts/check.mjs` (requires GitHub CLI).
 - Manifest-based workspace cloning that preserves existing checkouts.
 - Optional Codex profiles, scoped agents and model routing from caller-owned settings.
 - Stack-aware agent setup and dependency maintenance.

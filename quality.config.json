@@ -23,6 +23,11 @@
         "node",
         "--test",
         "skills/native-behavior/tests/session.test.mjs"
+      ],
+      [
+        "node",
+        "--test",
+        "skills/update-skill-sources/tests/check.test.mjs"
       ]
     ]
   }

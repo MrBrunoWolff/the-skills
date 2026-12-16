@@ -22,7 +22,8 @@ Legend: ⭐ = authoritative / first-party source · 🗂️ = curated index (a l
 | Repo | Link | What it is |
 |------|------|------------|
 | ⭐ MrBrunoWolff/the-skills | https://github.com/MrBrunoWolff/the-skills | Your own skills repo (`agent-setup`, `update-setup`, this catalog). |
-| mattpocock/skills | https://github.com/mattpocock/skills | Matt Pocock's TS/engineering + productivity skills (`tdd`, `triage`, `grill-me`, `handoff`, `write-a-skill`, …). |
+| cursor/plugins | https://github.com/cursor/plugins/tree/main/pstack | pstack verification, debugging and optimization playbooks. See [reviewed sources](external-sources.json). |
+| mattpocock/skills | https://github.com/mattpocock/skills | Matt Pocock's TS/engineering + productivity skills (`tdd`, `triage`, `grill-me`, `handoff`, `diagnosing-bugs`, …). |
 | addyosmani/agent-skills | https://github.com/addyosmani/agent-skills | Addy Osmani — production-grade engineering skills (`/spec`, `/plan`, `/build`, `/review`, `/ship`), agent personas, hooks. |
 | safishamsi/graphify | https://github.com/safishamsi/graphify | Turns a code/docs/schema folder into a queryable knowledge graph (tree-sitter + LLM); 25 languages. |
 | affaan-m/everything-claude-code | https://github.com/affaan-m/everything-claude-code | "ECC" — 250+ skills across nearly every stack (~214k⭐). Kitchen sink: **selective `--skill` installs only**, never `--all`. |
@@ -101,9 +102,9 @@ Machine-friendly section consumed by the `agent-setup` skill (Phase 1, see
 | tdd | `tdd` | mattpocock/skills | general | project | addyosmani test workflows |
 | spec/plan/ship workflow | `/spec` `/plan` `/build` `/review` | addyosmani/agent-skills | general | project | — |
 | bug triage | `triage` | mattpocock/skills | general | project | — |
-| root-cause debugging | `diagnose` | mattpocock/skills | general | project | obra systematic-debugging |
-| PRD writing | `to-prd` | mattpocock/skills | general | project | — |
-| issue breakdown | `to-issues` | mattpocock/skills | general | project | — |
+| root-cause debugging | `diagnosing-bugs` | mattpocock/skills | general | project | obra systematic-debugging |
+| spec writing | `to-spec` | mattpocock/skills | general | project | — |
+| issue breakdown | `to-tickets` | mattpocock/skills | general | project | — |
 | architecture review | `improve-codebase-architecture` | mattpocock/skills | general | project | — |
 | codebase knowledge graph | `graphify` | safishamsi/graphify | general (large repos) | project | — |
 | dep + skill refresh | `update-setup` | MrBrunoWolff/the-skills | general | project | — |
@@ -116,8 +117,7 @@ Machine-friendly section consumed by the `agent-setup` skill (Phase 1, see
 | fleet git resync | `wf-web-resync` | MrBrunoWolff/the-skills | web (fleet) | project | — |
 | agent-powered security scan | `wf-web-scan-security` / `wf-web-deepsec` | MrBrunoWolff/the-skills | web | project | — |
 | agentic readiness | `wf-web-agentic` | MrBrunoWolff/the-skills | web | project | — |
-| skill authoring | `write-a-skill` | mattpocock/skills | general | global | anthropics skill-creator |
-| terse output mode | `caveman` | mattpocock/skills | general | global | — |
+| skill authoring | `skill-creator` | anthropics/skills | general | global | — |
 | session handoff | `handoff` | mattpocock/skills | general | global | — |
 | plan stress-testing | `grill-me` / `grill-with-docs` | mattpocock/skills | general | global | — |
 | quick prototyping | `prototype` | mattpocock/skills | general | global | — |
