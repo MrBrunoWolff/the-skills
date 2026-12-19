@@ -48,7 +48,7 @@ export async function route(input, dependencies = {}) {
     const response = await (dependencies.fetch ?? fetch)('https://api.typesafe.ai/v1/systemone', {
       method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       signal: AbortSignal.timeout(3000),
-      body: JSON.stringify({ model: 'jev-latest', state: { task: `${task.description ?? ''}\n\n${message}`.slice(0, 6000) }, questions: { tier: { type: 'choice', instructions: 'A coding agent is delegating this task to a subagent. Which model tier does the task need? Judge the work the task asks for, not how long the instructions are.', criteria: CRITERIA } } }),
+      body: JSON.stringify({ model: 'jev-1.16.0', state: { task: `${task.description ?? ''}\n\n${message}`.slice(0, 6000) }, questions: { tier: { type: 'choice', instructions: 'A coding agent is delegating this task to a subagent. Which model tier does the task need? Judge the work the task asks for, not how long the instructions are.', criteria: CRITERIA } } }),
     });
     if (!response.ok) throw new Error('api_error');
     const answer = (await response.json())?.answers?.tier;

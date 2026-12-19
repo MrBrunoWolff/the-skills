@@ -62,6 +62,7 @@ test('confident answer leaves every original field untouched and has no permissi
   } }));
   assert.deepEqual(input, original); assert.deepEqual(result.recommendation, TIERS.search);
   assert.equal(result.outcome, 'recommended'); assert.ok(!JSON.stringify(result).includes('permissionDecision')); assert.ok(!JSON.stringify(result).includes('updatedInput'));
+  assert.equal(body.model, 'jev-1.16.0');
   assert.equal(body.questions.tier.type, 'choice');
 });
 test('brief is capped at 6000 characters', async () => {
