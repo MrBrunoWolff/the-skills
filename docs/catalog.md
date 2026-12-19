@@ -11,6 +11,7 @@
 | [engineering-rigor](../skills/engineering-rigor/SKILL.md) | Check risky changes in independently verifiable slices. |
 | [debug-runtime](../skills/debug-runtime/SKILL.md) | Reproduce a failure and isolate its cause. |
 | [hillclimb](../skills/hillclimb/SKILL.md) | Improve a metric with controlled trials and correctness checks. |
+| [web-game](../skills/web-game/SKILL.md) | Build and test 2D and 3D browser games, shared rooms and voice. |
 | [update-skill-sources](../skills/update-skill-sources/SKILL.md) | Review changes to upstream influences and maintain this collection. |
 
 [The source map](../external-sources.json) pins selected guidance from pstack,
