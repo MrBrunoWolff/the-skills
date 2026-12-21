@@ -40,8 +40,8 @@ Only list real commands, explicitly flag missing coverage, and never claim an un
 
 | Gate | Tier | Command (use the repo's actual script if defined) | Detect via |
 |------|------|---------------------------------------------------|------------|
-| lint | core | `bun run lint` (oxlint / eslint) | `lint` script, `oxlint`/`eslint` dep, `eslint.config.*` |
-| typecheck | core | `bunx tsc --noEmit` (or `bun run typecheck`) | `typescript` dep, `tsconfig.json` |
+| lint | core | `bun run lint` (Bun, Oxlint or ESLint) | `lint` script, `oxlint`/`eslint` dep, `eslint.config.*` |
+| typecheck | core | `bun run typecheck` (Bun 1.5+ can use `bun check --no-script`) | `typescript` dep, `tsconfig.json` |
 | react-doctor | core | `bunx react-doctor -y .` (or `bun run doctor`) | `react` dep — always relevant for React/Next |
 | knip (dead code) | optional | `bun run knip` | `knip` dep / `knip.*` config |
 | build | optional | `bun run build` | `build` script — heavier; gate before push, not every edit |
@@ -54,7 +54,7 @@ Only list real commands, explicitly flag missing coverage, and never claim an un
 | Gate | Tier | Command | Detect via |
 |------|------|---------|------------|
 | lint | core | `bun run lint` | `lint` script, eslint/oxlint |
-| typecheck | core | `bunx tsc --noEmit` | `typescript` dep |
+| typecheck | core | `bun run typecheck` | `tsconfig.json` or `typescript` dep |
 | test | core | `bun test` / `bun run test` | `test` script, vitest/jest dep |
 
 ## Python
@@ -117,4 +117,4 @@ the config — don't skip the gate or weaken it to pass.
 ```
 
 Tailor commands to what the repo defines; only list gates the repo actually has, and separately
-tell the user which **core** gates are missing (e.g. "no typecheck script — add `tsc --noEmit`?").
+tell the user which **core** gates are missing (e.g. "no typecheck script — use `bun check --no-script` on Bun 1.5+ or `tsc --noEmit`?").

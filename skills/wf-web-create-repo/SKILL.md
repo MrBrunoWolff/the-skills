@@ -1,6 +1,6 @@
 ---
 name: wf-web-create-repo
-description: Scaffold a new web repo with the canonical Next.js + bun + Tailwind 4 skeleton — supply-chain-hardened bunfig, oxlint/oxfmt/knip/react-doctor/vitest gates wired into a composite check script and CI, theming, splash, optional PWA and password gate. Asks for the name, title and options, writes everything, installs, and stages without committing.
+description: Scaffold a new web repo with the canonical Next.js + bun + Tailwind 4 skeleton — supply-chain-hardened bunfig, Bun 1.5 lint, format, type and test gates with Knip and React Doctor wired into a composite check script and CI, theming, splash, optional PWA and password gate. Asks for the name, title and options, writes everything, installs, and stages without committing.
 ---
 
 # wf-web-create-repo — bootstrap a new web repo
@@ -19,7 +19,7 @@ command -v bun >/dev/null 2>&1 || {
   echo "  # or on macOS: brew install oven-sh/bun/bun"
   exit 1
 }
-echo "bun $(bun --version) detected."
+bun -e 'if (Bun.semver.order(Bun.version, "1.5.0") < 0) throw Error("Bun 1.5 or newer is required")'
 ```
 
 Abort and surface the install instructions rather than falling back to another package manager.
@@ -74,7 +74,7 @@ These are the ones that are expensive to discover later:
   `.js`, and every deduction points into `.agents/`.
 - **At least one real test**, so the test gate is a gate. A suite that passes because it found
   nothing is a green badge over an empty room.
-- **CI runs install → audit → check → test → doctor.** One job, the same commands as local.
+- **CI runs on pull requests by default.** Install with the frozen lock, audit, check, test and run Doctor. Run the same gates locally before direct pushes.
 
 ## What to delegate
 

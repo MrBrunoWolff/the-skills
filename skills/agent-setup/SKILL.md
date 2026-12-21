@@ -66,7 +66,7 @@ Procedure (see [quality-gates.md](quality-gates.md) for the per-stack reference)
    otherwise), using the repo's real script names. List heavier gates (knip, build, full test
    suite) separately as "before push/PR".
 3. **Flag missing core gates** — e.g. a Next.js repo with no typecheck script: offer to add
-   `"typecheck": "tsc --noEmit"`. Suggest; don't silently inject.
+   `"typecheck": "bun check --no-script"` for Bun 1.5+ or `"typecheck": "tsc --noEmit"` for a TypeScript CLI project. Confirm before adding scripts.
 4. Write the section (template in [quality-gates.md](quality-gates.md)) with the rule: never commit
    on a failing gate; fix the rule/config, don't weaken or skip it.
 
@@ -94,7 +94,7 @@ permission-prompt fatigue. Baseline (tailor to the detected stack):
 ```
 
 Add the **Phase 2b quality-gate commands** as allowlist entries (e.g. `Bash(bun run lint:*)`,
-`Bash(bunx tsc --noEmit:*)`, `Bash(bun run doctor:*)`, `Bash(pytest:*)`) **only** if the user opts
+`Bash(bun run typecheck:*)`, `Bash(bun run doctor:*)`, `Bash(pytest:*)`) **only** if the user opts
 in — gate runners execute project code, so they're a step up in trust from read-only git/ls/rg.
 Allowlisting them is what makes the gates run prompt-free. Never propose allowlisting
 write/network/destructive commands (`rm`, `curl`, `git push`, deploy commands).
@@ -187,7 +187,7 @@ Offer a **modest** set — hooks run on every matching event, so each one must e
            "hooks": [
              {
                "type": "command",
-               "command": "bun run lint && bunx tsc --noEmit || { echo 'Quality gate failed — fix lint/typecheck before finishing.' >&2; exit 2; }"
+               "command": "bun run lint && bun run typecheck || { echo 'Quality gate failed — fix lint/typecheck before finishing.' >&2; exit 2; }"
              }
            ]
          }

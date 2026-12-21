@@ -1,6 +1,6 @@
 ---
 name: wf-web-create
-description: File inventory and templates for bootstrapping a new web repo — Next.js + React 19 + React Compiler + Tailwind 4 + bun, with oxlint/oxfmt/knip/react-doctor/vitest quality gates, a supply-chain-hardened bunfig, optional PWA scaffold and password gate, theming, and CI. Knowledge only; the action is /wf-web-create-repo.
+description: File inventory and templates for bootstrapping a new web repo — Next.js + React 19 + React Compiler + Tailwind 4 + bun, with Bun 1.5 checks, Knip and React Doctor, a supply-chain-hardened bunfig, optional PWA scaffold and password gate, theming, and CI. Knowledge only; the action is /wf-web-create-repo.
 ---
 
 # wf-web repo — canonical skeleton
@@ -19,16 +19,16 @@ here looks stale. The templates below describe *shape*; the reference repo carri
 
 | Layer | Choice | When to use this starter |
 |---|---|---|
-| Package manager | **bun** | Use this Bun starter when requested. Other repositories may use their own managers. |
+| Package manager | **Bun 1.5+** | Use this Bun starter when requested. Other repositories may use their own managers. |
 | Node engine | `"node": "24.x"` in `engines` | See the warning below — this field has a deployment side effect. |
 | Framework | Next.js (App Router) with Turbopack | |
 | React | 19 with the React Compiler (`reactCompiler: true`) | |
 | Styling | Tailwind CSS 4 via `@tailwindcss/postcss` | |
-| Lint | `oxlint` | |
-| Format | `oxfmt` | |
+| Lint | `bun lint --no-script --type-aware --deny-warnings` | Keep Oxlint-compatible settings. |
+| Format | `bun fmt --no-script` | Use `--check` in CI. |
 | Dead code | `knip` | |
 | Health | `react-doctor` | |
-| Unit tests | `vitest` (jsdom) | Component specs need a DOM; a runner without one fails on `document`. |
+| Unit tests | `bun test --isolate` (jsdom) | Component specs need a DOM; a runner without one fails on `document`. |
 | E2E | Playwright (optional per repo) | |
 | Deploy | Vercel or Cloudflare Workers | Detected from `.vercel/project.json` or `wrangler.jsonc`. |
 
@@ -55,7 +55,7 @@ commands resolve those differences rather than requiring a single stack.
 | `.oxfmtrc.json` | with `ignorePatterns` for agent dirs |
 | `knip.json` | project globs excluding agent dirs, `public/`, `scripts/` |
 | `doctor.config.json` | `ignore.files` for agent dirs and `public/` |
-| `vitest.config.ts` | jsdom environment, globs `src/**/*.test.{ts,tsx}` |
+| `src/test/setup.ts` | Shared DOM setup when needed. Configure it in bunfig.toml. |
 | `vercel.json` *or* `wrangler.jsonc` | whichever platform; see below |
 | `.gitignore`, `README.md` | |
 | `AGENTS.md` | the framework warning block below |
@@ -63,7 +63,7 @@ commands resolve those differences rather than requiring a single stack.
 
 ### CI — `.github/`
 
-- `workflows/ci.yml` — one quality job: install → audit → check → test → doctor
+- `workflows/ci.yml` — one quality job on `pull_request` only. Install, audit, check, test and run Doctor. Add other triggers only for an explicit release or deployment requirement.
 - `CODEOWNERS`, `pull_request_template.md`
 - optionally `workflows/zizmor.yml` — workflow security audit
 
@@ -114,13 +114,20 @@ Both lines earn their place:
   If a legitimate dependency genuinely needs its postinstall, run that one explicitly rather
   than opening the gate for every package in the tree.
 
-If the repo's unit tests run on vitest rather than bun's native runner, also scope bun's runner
-so a bare `bun test` does not run DOM specs in a DOM-less environment:
+Use Bun's test runner for DOM unit tests. Keep browser and end-to-end tests outside the
+unit test root. Only configure a preload when its file exists.
 
 ```toml
 [test]
-root = "scripts/bun-test"   # a single spec that delegates to vitest and exits with its status
+root = "src"
+environment = "jsdom"
+# preload = ["./src/test/setup.ts"]
 ```
+
+Use `bun:test` for new tests and include Bun types in the test project. For existing Vitest
+imports, keep the spec files, port setup and discovery to bunfig.toml, and compare test counts.
+After removing Vitest, load `bun-types/vitest` in the test project. Keep Vitest browser mode
+for real browser tests. Keep TypeScript for Next.js builds and declaration emission.
 
 ### `package.json`
 
@@ -134,16 +141,16 @@ root = "scripts/bun-test"   # a single spec that delegates to vitest and exits w
     "build": "next build --turbopack",
     "build:analyze": "ANALYZE=true next build --turbopack",
     "start": "next start",
-    "typecheck": "tsc --noEmit",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
-    "format": "oxfmt --write . '!.agents/**' '!.claude/**'",
-    "format:check": "oxfmt --check . '!.agents/**' '!.claude/**'",
+    "typecheck": "bun check --no-script",
+    "lint": "bun lint --no-script --type-aware --deny-warnings",
+    "lint:fix": "bun lint --no-script --type-aware --fix",
+    "format": "bun fmt --no-script . '!.agents/**' '!.claude/**'",
+    "format:check": "bun fmt --no-script --check . '!.agents/**' '!.claude/**'",
     "knip": "knip",
     "doctor": "bunx react-doctor -y .",
     "check": "bun run --parallel --no-exit-on-error lint format:check typecheck knip",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "test": "bun test --isolate",
+    "test:watch": "bun test --isolate --watch",
     "audit": "bun audit --audit-level=high"
   },
   "dependencies": {
@@ -155,9 +162,9 @@ root = "scripts/bun-test"   # a single spec that delegates to vitest and exits w
     "@tailwindcss/postcss": "^4",
     "@types/node": "*", "@types/react": "*", "@types/react-dom": "*",
     "babel-plugin-react-compiler": "^1",
-    "jsdom": "*", "knip": "*", "oxfmt": "*", "oxlint": "*",
+    "jsdom": "*", "knip": "*", "@types/bun": "*",
     "postcss": "*", "react-doctor": "<exact>", "tailwindcss": "^4",
-    "typescript": "*", "vitest": "*"
+    "typescript": "*"
   },
   "engines": { "node": "24.x" },
   "packageManager": "bun@<version>"
@@ -230,8 +237,8 @@ it does not own. **Each tool reads its own config; none of them read another's.*
 
 | Tool | Config | Key |
 |---|---|---|
-| oxlint | `.oxlintrc.json` | `ignorePatterns` |
-| oxfmt | `.oxfmtrc.json` | `ignorePatterns` |
+| Bun lint | `.oxlintrc.json` | `ignorePatterns` |
+| Bun fmt | `.oxfmtrc.json` | `ignorePatterns` |
 | knip | `knip.json` | negated `project` globs |
 | react-doctor | `doctor.config.json` | `ignore.files` |
 
