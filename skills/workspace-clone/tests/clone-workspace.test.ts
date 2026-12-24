@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 const helper = resolve(dirname(fileURLToPath(import.meta.url)), '../scripts/clone-workspace.ts');
-function fixture(t: any) {
+function fixture(t: import('node:test').TestContext) {
   const base = mkdtempSync(join(tmpdir(), 'workspace clone ')); t.after(() => rmSync(base, {recursive: true, force: true}));
   const origin = join(base, 'origin'); const root = join(base, 'checkouts'); const manifest = join(base, 'workspace.json');
   function git(...args: string[]) { const result = spawnSync('git', args, {encoding: 'utf8'}); assert.equal(result.status, 0, result.stderr); return result.stdout.trim(); }

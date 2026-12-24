@@ -5,6 +5,14 @@
   "stages": {
     "code": [
       [
+        "bun",
+        "lint",
+        "--no-script",
+        "--deny-warnings",
+        "scripts",
+        "skills"
+      ],
+      [
         "node",
         "scripts/check-repository.mjs"
       ],
